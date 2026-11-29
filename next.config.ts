@@ -91,6 +91,7 @@ const nextConfig: NextConfig = {
       { source: "/latest", missing: unfilteredEditorialQueries, headers: publicEditorialCache },
       { source: "/explore", missing: unfilteredExploreQueries, headers: publicTourCache },
       { source: "/explore/design-week-lagos-2026", headers: endedEventNoStoreHeaders },
+      { source: "/guides/travel/design-week-lagos-2026", headers: endedEventNoStoreHeaders },
       {
         source: "/services",
         missing: unfilteredServiceQueries,
