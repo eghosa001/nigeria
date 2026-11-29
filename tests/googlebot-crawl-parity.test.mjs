@@ -2,25 +2,25 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CRAWL_CANARIES, HISTORICAL_SOFT_404_CANARIES, CONTENT_FRESHNESS_CANARIES, USER_AGENTS, validateIndexableHtml, assertSamePageIdentity, getArticleText, assertSameArticleContent, assertFreshnessSignals } from "../scripts/check-googlebot-crawl-parity.mjs";
 
-const canonical = "https://mynigeriaguide.com/services/ican-professional-exam-registration";
+const canonical = "https://mynigeriaguide.com/guides/services/ican-professional-exam-registration";
 const good = '<!doctype html><html><head><title>ICAN exam registration</title><link rel="canonical" href="' + canonical + '"><meta name="robots" content="index,follow"></head><body><h1>ICAN registration</h1></body></html>';
 const input = (overrides = {}) => ({ status: 200, headers: new Headers(), html: good, canonical, ...overrides });
 
 test("all four editorial pillars have a production crawler canary", () => {
   assert.equal(CRAWL_CANARIES.length, 4);
-  for (const prefix of ["/entertainment/", "/services/", "/explore/", "/jobs/"]) {
+  for (const prefix of ["/guides/series/", "/guides/services/", "/guides/travel/", "/guides/jobs/"]) {
     assert.equal(CRAWL_CANARIES.filter((path) => path.startsWith(prefix)).length, 1);
   }
 });
 
 test("live crawler probe covers all three previously soft-404 service guides", () => {
   assert.deepEqual([...HISTORICAL_SOFT_404_CANARIES].sort(), [
-    "/services/jamb-profile-code",
-    "/services/nysc-correct-date-of-birth",
-    "/services/waec-collect-certificate",
+    "/guides/services/jamb-profile-code",
+    "/guides/services/nysc-correct-date-of-birth",
+    "/guides/services/waec-collect-certificate",
   ].sort());
   for (const path of HISTORICAL_SOFT_404_CANARIES) {
-    assert.ok(path.startsWith("/services/"));
+    assert.ok(path.startsWith("/guides/services/"));
     assert.ok(!CRAWL_CANARIES.includes(path));
   }
 });
@@ -91,7 +91,7 @@ test("content comparison ignores Next hydration scripts and equivalent HTML enti
 });
 
 test("Design Week cache guard rejects old ticket prompts on the normal canonical URL", () => {
-  const marker = CONTENT_FRESHNESS_CANARIES.find(x => x.path === "/explore/design-week-lagos-2026");
+  const marker = CONTENT_FRESHNESS_CANARIES.find(x => x.path === "/guides/travel/design-week-lagos-2026");
   assert.ok(marker);
   const good = '<main><h1>Design Week Lagos</h1><p>' + marker.required.join(". ") + '</p><p>This is a historic record of previously announced events. Check with the original organizer before planning a future visit.</p></main>';
   assert.doesNotThrow(() => assertFreshnessSignals(good, "current", marker));
