@@ -2056,12 +2056,12 @@ const rawJobOpportunities: CareerOpportunity[] = [
     requirements: ["Use Nigerian Breweries' official careers pages.", "Check role-specific education, NYSC, experience and location criteria.", "Confirm any application link before sharing personal information."],
     documents: ["CV/resume", "Academic and professional information", "Documents requested by the selected vacancy"],
     applicationSteps: ["Open Nigerian Breweries' official careers area.", "Review the current talent or vacancy route.", "Select an opportunity that matches your experience.", "Read the complete eligibility requirements.", "Apply through the official process."],
-    officialUrl: "https://www.nbplc.com/why-join-us/",
-    officialUrlLabel: "Open Nigerian Breweries careers",
+    officialUrl: "https://www.nbplc.com/",
+    officialUrlLabel: "Open Nigerian Breweries website and choose Careers",
     verifiedAt: "2026-10-05",
     feeNote: "Verify recruitment instructions on Nigerian Breweries' official website before applying.",
     sourceNotes: ["Nigerian Breweries publishes an official careers and talent entry point on its corporate site."],
-    sources: [{ label: "Nigerian Breweries — Why Join Us", url: "https://www.nbplc.com/why-join-us/", lastChecked: "2026-10-05" }]
+    sources: [{ label: "Nigerian Breweries — official website and Careers menu", url: "https://www.nbplc.com/", lastChecked: "2026-10-05" }]
   },
   {
     slug: "oando-careers",
@@ -2208,7 +2208,7 @@ const rawJobOpportunities: CareerOpportunity[] = [
     sourceNotes: ["UNICEF Nigeria's local opportunities page showed no current vacancies, consultancies or internships on 5 October 2026."],
     sources: [
       { label: "UNICEF Nigeria Opportunities", url: "https://www.unicef.org/nigeria/opportunities", lastChecked: "2026-10-05" },
-      { label: "UNICEF Jobs — Nigeria Search", url: "https://jobs.unicef.org/en-us/Search/?location=nigeria&search-keyword=&subscribe=true", lastChecked: "2026-10-05" }
+      { label: "UNICEF Jobs — select Nigeria in the country filter", url: "https://jobs.unicef.org/jobs/search", lastChecked: "2026-10-05" }
     ]
   },
   {
@@ -3602,15 +3602,10 @@ const rawJobOpportunities: CareerOpportunity[] = [
     title: "EHA Clinics Registered Nurse — Yaba, Lagos",
     organization: "EHA Clinics",
     kind: "vacancy",
-    posting: {
-      jobTitle: "Registered Nurse",
-      datePosted: "2026-09-27",
-      locations: [{ locality: "Yaba", region: "Lagos State", country: "NG" }]
-    },
     sector: "Private",
-    status: "open",
-    statusLabel: "Employer job board lists Registered Nurse — checked 24 October",
-    summary: "EHA Clinics continues to list its Registered Nurse — Yaba, Lagos vacancy on the employer's jobs index, where the entry is dated 20 October 2026. The named role-detail URL is still accessible and specifies licensed professional nursing requirements. The catalogue's older September posting metadata should not be mistaken for the October vacancy-board update.",
+    status: "unverified",
+    statusLabel: "Original application unavailable — checked 30 November",
+    summary: "EHA Clinics previously advertised a Registered Nurse role in Yaba, Lagos. Its original application page returned HTTP 404 on 30 November 2026 and the current employer jobs board does not list this exact vacancy. No new application route has been confirmed.",
     location: "Yaba, Lagos State",
     employmentType: "Clinical nursing role",
     audiences: ["Registered nurses", "Healthcare professionals"],
@@ -3618,16 +3613,13 @@ const rawJobOpportunities: CareerOpportunity[] = [
     qualifications: ["Bachelor's degree or Diploma of Nursing from an accredited institution.", "Current nursing licence to practise in Nigeria.", "Relevant postgraduate clinical experience as stated by EHA Clinics."],
     requirements: ["Current clinical practice experience.", "Valid professional licence.", "Complete EHA Clinics' eligibility check."],
     documents: ["CV/resume", "Nursing licence and education details requested by EHA Clinics"],
-    applicationSteps: ["Open the official EHA Clinics vacancy.", "Review clinical experience and licence requirements.", "Complete the eligibility check.", "Continue to the official application."],
-    officialUrl: "https://erp.eha.ng/jobs/registered-nurse-yaba-lagos-1011",
-    officialUrlLabel: "Apply on EHA Clinics",
-    verifiedAt: "2026-10-24",
+    applicationSteps: ["Use the current EHA Clinics jobs board rather than the historical Yaba advert.", "Apply only if a new named vacancy appears with a functioning employer application form."],
+    officialUrl: "https://erp.eha.ng/jobs",
+    officialUrlLabel: "Check current EHA Clinics vacancies",
+    verifiedAt: "2026-11-30",
     feeNote: "Use EHA Clinics' official jobs system.",
-    sourceNotes: ["EHA Clinics' public jobs directory still lists Registered Nurse — Yaba Lagos on 24 October with a 20 October board timestamp. The original stored posting date remains 27 September and is not overwritten with the later update.", "The employer's exact nurse-detail page remains accessible and states licensed nursing requirements; confirm the role's live application control before submitting personal information."],
-    sources: [
-      { label: "EHA Clinics — Registered Nurse, Yaba Lagos", url: "https://erp.eha.ng/jobs/registered-nurse-yaba-lagos-1011", lastChecked: "2026-10-24" },
-      { label: "EHA Clinics Jobs", url: "https://erp.eha.ng/jobs", lastChecked: "2026-10-24" }
-    ]
+    sourceNotes: ["Historical record: original recorded posting date 27 September 2026; the previous jobs-board entry was dated 20 October 2026. The listed qualifications describe that earlier advert."],
+    sources: [{ label: "EHA Clinics current jobs board", url: "https://erp.eha.ng/jobs", lastChecked: "2026-11-30" }]
   },
   {
     slug: "eha-medical-doctor-abuja-2026",
