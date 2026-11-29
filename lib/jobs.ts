@@ -3618,7 +3618,7 @@ const rawJobOpportunities: CareerOpportunity[] = [
     officialUrlLabel: "Check current EHA Clinics vacancies",
     verifiedAt: "2026-11-30",
     feeNote: "Use EHA Clinics' official jobs system.",
-    sourceNotes: ["Historical record: original recorded posting date 27 September 2026; the previous jobs-board entry was dated 20 October 2026. The listed qualifications describe that earlier advert."],
+    sourceNotes: ["Historical record: original recorded posting date 27 September 2026; the previous jobs-board entry was dated 20 October 2026. The listed qualifications describe that earlier advert.", "On 30 November 2026 the named Yaba nursing application URL returned HTTP 404; the live EHA jobs board displayed other openings but not that exact role. No replacement application was verified."],
     sources: [{ label: "EHA Clinics current jobs board", url: "https://erp.eha.ng/jobs", lastChecked: "2026-11-30" }]
   },
   {
