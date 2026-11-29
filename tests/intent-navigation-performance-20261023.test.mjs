@@ -43,3 +43,27 @@ test("public article HTML is no longer hidden by a global route-loading fallback
   assert.match(stylesheet, /\.mobile-bottom-nav a\[data-nav-pending="true"\]/);
   assert.match(stylesheet, /prefers-reduced-motion: reduce/);
 });
+
+test("canonical guide links avoid speculative Worker requests while preserving click navigation", () => {
+  const source = read("components/canonical-link.tsx");
+  assert.ok(source.includes('pathname?.startsWith("/guides/") ? false : undefined'));
+  assert.ok(source.includes("prefetch={props.prefetch ?? guidePrefetch}"));
+  assert.ok(source.includes("href={destination}"));
+});
+
+test("job search calculates deadline status once per item on one WAT date", () => {
+  const source = read("lib/job-query.ts");
+  assert.ok(source.includes("const today = todayIsoNigeria()"));
+  assert.ok(source.includes("statuses.get(a)"));
+  assert.ok(source.includes("statuses.get(b)"));
+  assert.ok(source.includes("getSimilarOpenJobs(filtered[0], 4, today)"));
+  assert.doesNotMatch(source, /priority\[getEffectiveJobStatus/);
+});
+
+test("related generated videos skip unpublishable records before expensive normalization", () => {
+  const source = read("lib/youtube-detail.ts");
+  const related = source.slice(source.indexOf("export async function getRelatedYouTubeDetailMovies"));
+  assert.ok(related.includes("if (!youtubeEditorialDossiers[raw.videoId]) continue;"));
+  assert.ok(related.indexOf("if (!youtubeEditorialDossiers[raw.videoId]) continue;") < related.indexOf("normalizeGenerated(raw)"));
+  assert.ok(related.includes("isIndexableYouTubeDetailMovie(item)"));
+});
