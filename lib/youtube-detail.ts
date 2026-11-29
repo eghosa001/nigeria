@@ -352,6 +352,10 @@ export async function getRelatedYouTubeDetailMovies(movie: YouTubeDetailMovie, l
 
   for (const raw of shard.movies) {
     if (raw.videoId === movie.videoId || isRestrictedYouTubeVideoId(raw.videoId)) continue;
+    // Generated detail cards cannot pass isIndexableYouTubeDetailMovie without
+    // a substantive editorial dossier. Reject these before regex-heavy cast
+    // and synopsis normalization, rather than normalizing every shard record.
+    if (!youtubeEditorialDossiers[raw.videoId]) continue;
     const rawCast = Array.isArray(raw.cast) ? raw.cast : [];
     const shared = rawCast.reduce(
       (count, name) => count + (castKeys.has(String(name).trim().toLowerCase()) ? 1 : 0),
