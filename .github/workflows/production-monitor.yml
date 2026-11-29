@@ -53,12 +53,12 @@ jobs:
             "/"
             "/services"
             "/fees"
-            "/categories/foreign-visas"
-            "/services/passport-renewal"
+            "/guides/categories/foreign-visas"
+            "/guides/services/passport-renewal"
             "/assistant"
-            "/entertainment/movies/oversabi-aunty"
-            "/explore/calabar"
-            "/jobs/firstbank-technology-academy-2026"
+            "/guides/movies/oversabi-aunty"
+            "/guides/travel/calabar"
+            "/guides/jobs/firstbank-technology-academy-2026"
             "/sitemap.xml"
             "/sitemap-index.xml"
             "/sitemaps/core.xml"
@@ -90,19 +90,19 @@ jobs:
           set -euo pipefail
           paths=(
             "/"
-            "/services/passport-renewal"
+            "/guides/services/passport-renewal"
             "/assistant"
-            "/topics/nigerian-passport"
-            "/entertainment/youtube/KWIpR47N9hc"
-            "/entertainment/youtube/2Ficn2BMlI8"
-            "/entertainment/youtube/zxvtMba4MYE"
-            "/entertainment/youtube/GrxitJ4fHT8"
+            "/guides/topics/nigerian-passport"
+            "/guides/videos/KWIpR47N9hc"
+            "/guides/videos/2Ficn2BMlI8"
+            "/guides/videos/zxvtMba4MYE"
+            "/guides/videos/GrxitJ4fHT8"
           )
           for round in 1 2 3; do
             for path in "${paths[@]}"; do
               body="$(mktemp)"
               status="$(curl --silent --show-error --max-time 30 --output "$body" --write-out '%{http_code}' "$LIVE_BASE_URL$path")"
-              if [[ "$path" == /entertainment/youtube/* ]] && [ "$status" -ne 200 ]; then
+              if [[ "$path" == /guides/videos/* ]] && [ "$status" -ne 200 ]; then
                 echo "YouTube detail health regression on $path during round $round (HTTP $status; expected 200)."
                 cat "$body"
                 exit 1
@@ -151,10 +151,10 @@ jobs:
           assert_has "$index" "/sitemaps/youtube.xml" "Sitemap index"
 
           services="$(curl --fail-with-body --silent --show-error --max-time 30 "$LIVE_BASE_URL/sitemaps/services.xml")"
-          assert_has "$services" "/services/passport-renewal" "Services sitemap"
+          assert_has "$services" "/guides/services/passport-renewal" "Services sitemap"
 
           youtube="$(curl --fail-with-body --silent --show-error --max-time 30 "$LIVE_BASE_URL/sitemaps/youtube.xml")"
-          assert_has "$youtube" "/entertainment/youtube/channels/" "YouTube sitemap"
+          assert_has "$youtube" "/guides/youtube-channels/" "YouTube sitemap"
           # Standalone directory-only video records are deliberately noindex
           # require the channel hub and valid XML instead of an arbitrary video URL.
           assert_has "$youtube" "<urlset" "YouTube sitemap"

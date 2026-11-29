@@ -3,19 +3,19 @@ import { pathToFileURL } from "node:url";
 // Four already-published, canonical guides. These are crawl canaries, not
 // claims that a successful probe guarantees Google rankings or indexing.
 export const CRAWL_CANARIES = [
-  "/entertainment/series/afobaje-2026",
-  "/services/ican-professional-exam-registration",
-  "/explore/calabar",
-  "/jobs/nigerian-army-92rri-2026",
+  "/guides/series/afobaje-2026",
+  "/guides/services/ican-professional-exam-registration",
+  "/guides/travel/calabar",
+  "/guides/jobs/nigerian-army-92rri-2026",
 ];
 
 // Google labelled these fully populated guides as soft 404s in October,
 // before the crawler-metadata cache repair. Keep them in the recurring live
 // probe so a skeletal HTML response or missing metadata cannot reappear.
 export const HISTORICAL_SOFT_404_CANARIES = [
-  "/services/jamb-profile-code",
-  "/services/waec-collect-certificate",
-  "/services/nysc-correct-date-of-birth",
+  "/guides/services/jamb-profile-code",
+  "/guides/services/waec-collect-certificate",
+  "/guides/services/nysc-correct-date-of-birth",
 ];
 
 // The 27 Oct Design Week regression (#726) served obsolete booking advice
@@ -23,7 +23,7 @@ export const HISTORICAL_SOFT_404_CANARIES = [
 // title, H1 and canonical could still match, so metadata-only checks miss it.
 export const CONTENT_FRESHNESS_CANARIES = [
   {
-    path: "/explore/design-week-lagos-2026",
+    path: "/guides/travel/design-week-lagos-2026",
     required: [
       "18–25 October 2026 dates have passed",
       "Do not pay through an old event-ticket link",
