@@ -3613,7 +3613,7 @@ const rawJobOpportunities: CareerOpportunity[] = [
     qualifications: ["Bachelor's degree or Diploma of Nursing from an accredited institution.", "Current nursing licence to practise in Nigeria.", "Relevant postgraduate clinical experience as stated by EHA Clinics."],
     requirements: ["Current clinical practice experience.", "Valid professional licence.", "Complete EHA Clinics' eligibility check."],
     documents: ["CV/resume", "Nursing licence and education details requested by EHA Clinics"],
-    applicationSteps: ["Use the current EHA Clinics jobs board rather than the historical Yaba advert.", "Apply only if a new named vacancy appears with a functioning employer application form."],
+    applicationSteps: ["Use the current EHA Clinics jobs board rather than the historical Yaba advert.", "Check whether a newly listed nurse role explicitly matches Yaba, your current nursing licence and the stated clinical experience.", "Apply only if the employer publishes that named vacancy with a functioning application form."],
     officialUrl: "https://erp.eha.ng/jobs",
     officialUrlLabel: "Check current EHA Clinics vacancies",
     verifiedAt: "2026-11-30",
