@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "@/components/canonical-link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -116,25 +116,9 @@ const mobileNavigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
-  const prefetched = useRef(new Set<string>());
   const [pendingHref, setPendingHref] = useState<string | null>(null);
 
-  // Keep initial navigation lean. Warm only the destination a reader actually
-  // points at or focuses, never all four heavy pillars on first paint.
-  // Deadline-sensitive Jobs and live searches must not be prefetched.
-  function warmOnIntent(href: string) {
-    const path = href.split("#")[0] || "/";
-    if (path === pathname || path === "/jobs" || path.startsWith("/jobs/") || path === "/search") return;
-    if (document.visibilityState === "hidden" || prefetched.current.has(path) || prefetched.current.size >= 2) return;
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-    if (connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "")) return;
-    prefetched.current.add(path);
-    router.prefetch(path);
-  }
-
+  // Avoid speculative server requests while the account is quota-constrained.
   // A click must visibly acknowledge input while the destination is pending.
   // The route loading boundary supplies a useful shell on slower transitions.
   function indicateNavigation(href: string) {
@@ -143,7 +127,6 @@ export function SiteHeader() {
   }
 
   useEffect(() => {
-    prefetched.current.clear();
     setPendingHref(null);
   }, [pathname]);
 
@@ -164,7 +147,7 @@ export function SiteHeader() {
 
         <div className="container header-inner">
           <Link className="brand brand-home-link" href="/" aria-label="MyNigeriaGuide home"
-            onMouseEnter={() => warmOnIntent("/")} onFocus={() => warmOnIntent("/")}
+           
             onClick={() => indicateNavigation("/")}>
             <BrandLogo />
           </Link>
@@ -176,7 +159,7 @@ export function SiteHeader() {
               <span>Search</span>
             </Link>
             <Link className="mobile-header-action mobile-header-action-secondary" href="/saved" prefetch={false} aria-label="Open saved items"
-              onMouseEnter={() => warmOnIntent("/saved")} onFocus={() => warmOnIntent("/saved")}
+             
               onClick={() => indicateNavigation("/saved")}>
               <NavIcon name="saved" />
               <span>Saved</span>
@@ -194,8 +177,8 @@ export function SiteHeader() {
                     prefetch={false}
                     className={active ? "nav-active" : undefined}
                     data-nav-pending={pendingHref === item.href ? "true" : undefined}
-                    onMouseEnter={() => warmOnIntent(item.href)}
-                    onFocus={() => warmOnIntent(item.href)}
+                   
+                   
                     onClick={() => indicateNavigation(item.href)}
                     aria-current={active ? "page" : undefined}
                   >
@@ -206,13 +189,13 @@ export function SiteHeader() {
             </div>
 
             <div className="primary-nav-utilities" aria-label="Utilities">
-              <Link href="/features" prefetch={false} className={pathname === "/features" ? "nav-active" : undefined} onMouseEnter={() => warmOnIntent("/features")} onFocus={() => warmOnIntent("/features")} onClick={() => indicateNavigation("/features")}>
+              <Link href="/features" prefetch={false} className={pathname === "/features" ? "nav-active" : undefined} onClick={() => indicateNavigation("/features")}>
                 What you can do
               </Link>
-              <Link href="/search" prefetch={false} className={pathname.startsWith("/search") ? "nav-active" : undefined} onMouseEnter={() => warmOnIntent("/search")} onFocus={() => warmOnIntent("/search")} onClick={() => indicateNavigation("/search")}>
+              <Link href="/search" prefetch={false} className={pathname.startsWith("/search") ? "nav-active" : undefined} onClick={() => indicateNavigation("/search")}>
                 Search
               </Link>
-              <Link href="/saved" prefetch={false} className={pathname.startsWith("/saved") ? "nav-active" : undefined} onMouseEnter={() => warmOnIntent("/saved")} onFocus={() => warmOnIntent("/saved")} onClick={() => indicateNavigation("/saved")}>
+              <Link href="/saved" prefetch={false} className={pathname.startsWith("/saved") ? "nav-active" : undefined} onClick={() => indicateNavigation("/saved")}>
                 Saved
               </Link>
             </div>
@@ -235,8 +218,8 @@ export function SiteHeader() {
                   return (
                     <Link key={item.href + item.label} href={item.href} prefetch={false} className={active ? "is-current" : undefined} aria-current={active ? "page" : undefined}
                       data-nav-pending={pendingHref === cleanHref ? "true" : undefined}
-                      onMouseEnter={() => warmOnIntent(item.href)}
-                      onFocus={() => warmOnIntent(item.href)}
+                     
+                     
                       onClick={() => indicateNavigation(item.href)}>
                       {item.label}
                     </Link>
@@ -258,9 +241,9 @@ export function SiteHeader() {
             return (
               <Link key={item.href} href={item.href} prefetch={false} className={active ? "is-current" : undefined} aria-current={active ? "page" : undefined}
                 data-nav-pending={pendingHref === item.href ? "true" : undefined}
-                onMouseEnter={() => warmOnIntent(item.href)}
-                onFocus={() => warmOnIntent(item.href)}
-                onTouchStart={() => warmOnIntent(item.href)}
+               
+               
+               
                 onClick={() => indicateNavigation(item.href)}>
                 <NavIcon name={item.icon} />
                 <span>{item.label}</span>
