@@ -4,17 +4,9 @@ import test from "node:test";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 
-test("navigation does not download every destination until requested", () => {
+test("navigation does not consume Worker requests before a click", () => {
   const source = read("components/site-header.tsx");
-  assert.match(source, /const prefetched = useRef\(new Set<string>\(\)\)/);
-  assert.match(source, /router\.prefetch\(path\)/);
-  assert.match(source, /onMouseEnter=\{\(\) => warmOnIntent\(item\.href\)\}/);
-  assert.match(source, /onFocus=\{\(\) => warmOnIntent\(item\.href\)\}/);
-  assert.match(source, /prefetched\.current\.size >= 2/);
-  assert.match(source, /connection\?\.saveData/);
-  assert.match(source, /\["slow-2g", "2g"\]/);
-  assert.match(source, /path === "\/jobs" \|\| path\.startsWith\("\/jobs\/"\)/);
-  assert.match(source, /path === "\/search"/);
+  assert.doesNotMatch(source, /router\.prefetch\(|warmOnIntent\(/);
   assert.match(source, /prefetch=\{false\}/);
   assert.doesNotMatch(source, /prefetch=\{true\}/);
 });
@@ -27,7 +19,6 @@ test("every navigation destination retains its normal Link and immediate progres
   assert.match(source, /data-nav-pending=\{pendingHref === item\.href/);
   assert.match(source, /role="status" aria-live="polite"/);
   assert.match(source, /setTimeout\(\(\) => setPendingHref\(null\), 10_000\)/);
-  assert.match(source, /prefetched\.current\.clear\(\)/);
   assert.match(source, /mobileNavigation\.map/);
 });
 
@@ -46,8 +37,7 @@ test("public article HTML is no longer hidden by a global route-loading fallback
 
 test("canonical guide links avoid speculative Worker requests while preserving click navigation", () => {
   const source = read("components/canonical-link.tsx");
-  assert.ok(source.includes('pathname?.startsWith("/guides/") ? false : undefined'));
-  assert.ok(source.includes("prefetch={props.prefetch ?? guidePrefetch}"));
+  assert.ok(source.includes("prefetch={props.prefetch ?? false}"));
   assert.ok(source.includes("href={destination}"));
 });
 
