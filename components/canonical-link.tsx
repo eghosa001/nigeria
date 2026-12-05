@@ -15,10 +15,7 @@ export default function Link({ href, ...props }: ComponentProps<typeof NextLink>
     : href.pathname
       ? { ...href, pathname: canonicalGuidePath(href.pathname) }
       : href;
-  // Guide-heavy directories contain dozens of links. Viewport prefetching
-  // each one spends Worker requests and SSR CPU even when nobody opens it.
-  // Keep explicit callers' prefetch choices and normal click navigation.
-  const pathname = typeof destination === "string" ? destination : destination.pathname;
-  const guidePrefetch = pathname?.startsWith("/guides/") ? false : undefined;
-  return <NextLink {...props} href={destination} prefetch={props.prefetch ?? guidePrefetch} />;
+  // Quota protection: fetch destinations only after deliberate navigation.
+  // Explicit prefetch opt-ins must be justified by the Worker request budget.
+  return <NextLink {...props} href={destination} prefetch={props.prefetch ?? false} />;
 }
