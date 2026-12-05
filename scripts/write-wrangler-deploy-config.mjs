@@ -40,6 +40,17 @@ if (!Array.isArray(expectedBindings) || !Array.isArray(actualBindings) ||
   throw new Error("Generated D1 binding does not match source configuration; refusing deployment pointer.");
 }
 
+// Carry the explicit sampling budget into the generated production artifact.
+// Do not change the D1 bindings or response cache policy.
+const samplingRate = source.observability?.head_sampling_rate;
+if (source.observability?.enabled !== true || typeof samplingRate !== "number" || samplingRate <= 0 || samplingRate > 0.05) {
+  throw new Error("Production observability must have a sampling rate above zero and at most 5%.");
+}
+generated.observability = { ...generated.observability, ...source.observability };
+if (generated.observability.logs) generated.observability.logs.head_sampling_rate = samplingRate;
+if (generated.observability.traces) generated.observability.traces.head_sampling_rate = samplingRate;
+fs.writeFileSync(generatedConfig, JSON.stringify(generated, null, 2) + "\n");
+
 const deployDir = path.resolve(".wrangler", "deploy");
 fs.mkdirSync(deployDir, { recursive: true });
 
