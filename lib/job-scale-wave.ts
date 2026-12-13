@@ -159,7 +159,7 @@ const careerSeeds = [
     "cornerstone-insurance-careers",
     "Private",
     "Insurance",
-    "https://cornerstone.com.ng/corporate/career.php",
+    "https://cornerstoneplc.com/general-insurance/",
     "Nigeria"
   ],
   [
@@ -575,7 +575,7 @@ const careerSeeds = [
     "lead-city-university-careers",
     "Private",
     "Education",
-    "https://lcu.edu.ng/index.php/careers",
+    "https://www.lcu.edu.ng/careers",
     "Ibadan, Oyo State"
   ],
   [
@@ -599,7 +599,7 @@ const careerSeeds = [
     "nscdc-careers",
     "Government",
     "Public",
-    "https://nscdc.gov.ng/nscdc-careers/",
+    "https://recruitment.cdcfib.gov.ng/",
     "Nigeria"
   ],
   [
