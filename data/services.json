@@ -1027,7 +1027,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-10-14"
       },
       {
@@ -1100,7 +1100,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-09-28"
       },
       {
@@ -1129,7 +1129,7 @@
     "agencySlug": "jamb",
     "feeLabel": "SMS/network charge may apply",
     "status": "verified",
-    "officialPortal": "https://www.jamb.gov.ng/FAQ",
+    "officialPortal": "https://support.jamb.gov.ng/faqs",
     "requirements": [
       "The same mobile SIM and number JAMB previously linked to the candidate; a different SIM will not be a matching profile identifier.",
       "Sufficient SMS airtime and mobile-network service; data balance is not a substitute for SMS airtime.",
@@ -1152,7 +1152,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-10-16"
       }
     ],
@@ -1202,7 +1202,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-10-14"
       },
       {
@@ -2985,7 +2985,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-09-28"
       },
       {
@@ -3039,7 +3039,7 @@
       {
         "label": "JAMB FAQ",
         "agency": "Joint Admissions and Matriculation Board",
-        "url": "https://www.jamb.gov.ng/FAQ",
+        "url": "https://support.jamb.gov.ng/faqs",
         "lastChecked": "2026-10-16"
       }
     ],

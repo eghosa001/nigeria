@@ -1028,13 +1028,13 @@ const rawJobOpportunities: CareerOpportunity[] = [
       "Open the specific vacancy and check requirements.",
       "Submit through the official NLNG system."
     ],
-    officialUrl: "https://careers.nlng.com/",
+    officialUrl: "https://www.nlng.com/careers",
     officialUrlLabel: "Open NLNG careers portal",
     verifiedAt: "2026-10-03",
     feeNote: "Use the official NLNG careers domain for vacancy applications.",
     sourceNotes: ["NLNG lists career paths across engineering, IT, HSE, corporate services, supply chain, commercial work and research/innovation."],
     sources: [
-      { label: "Nigeria LNG Careers", url: "https://careers.nlng.com/", lastChecked: "2026-10-03" }
+      { label: "Nigeria LNG Careers", url: "https://www.nlng.com/careers", lastChecked: "2026-10-03" }
     ]
   },
   {
@@ -2056,12 +2056,12 @@ const rawJobOpportunities: CareerOpportunity[] = [
     requirements: ["Use Nigerian Breweries' official careers pages.", "Check role-specific education, NYSC, experience and location criteria.", "Confirm any application link before sharing personal information."],
     documents: ["CV/resume", "Academic and professional information", "Documents requested by the selected vacancy"],
     applicationSteps: ["Open Nigerian Breweries' official careers area.", "Review the current talent or vacancy route.", "Select an opportunity that matches your experience.", "Read the complete eligibility requirements.", "Apply through the official process."],
-    officialUrl: "https://www.nbplc.com/why-join-us/",
+    officialUrl: "https://careers.theheinekencompany.com/Nigerian-Breweries",
     officialUrlLabel: "Open Nigerian Breweries careers",
     verifiedAt: "2026-10-05",
     feeNote: "Verify recruitment instructions on Nigerian Breweries' official website before applying.",
     sourceNotes: ["Nigerian Breweries publishes an official careers and talent entry point on its corporate site."],
-    sources: [{ label: "Nigerian Breweries — Why Join Us", url: "https://www.nbplc.com/why-join-us/", lastChecked: "2026-10-05" }]
+    sources: [{ label: "Nigerian Breweries — Why Join Us", url: "https://careers.theheinekencompany.com/Nigerian-Breweries", lastChecked: "2026-10-05" }]
   },
   {
     slug: "oando-careers",
@@ -2208,7 +2208,7 @@ const rawJobOpportunities: CareerOpportunity[] = [
     sourceNotes: ["UNICEF Nigeria's local opportunities page showed no current vacancies, consultancies or internships on 5 October 2026."],
     sources: [
       { label: "UNICEF Nigeria Opportunities", url: "https://www.unicef.org/nigeria/opportunities", lastChecked: "2026-10-05" },
-      { label: "UNICEF Jobs — Nigeria Search", url: "https://jobs.unicef.org/en-us/Search/?location=nigeria&search-keyword=&subscribe=true", lastChecked: "2026-10-05" }
+      { label: "UNICEF Jobs — Nigeria Search", url: "https://jobs.unicef.org/cw/en-us/Search/?location=nigeria", lastChecked: "2026-10-05" }
     ]
   },
   {
@@ -3489,12 +3489,12 @@ const rawJobOpportunities: CareerOpportunity[] = [
     requirements: ["Use Promasidor Nigeria's official website to verify vacancies.", "Confirm any application channel is linked or stated by the company.", "Read role-specific requirements before applying."],
     documents: ["CV/resume", "Role-specific application information"],
     applicationSteps: ["Open Promasidor Nigeria's official website.", "Check career or recruitment information.", "Confirm a current vacancy.", "Apply only through the official route provided by the company."],
-    officialUrl: "https://www.promasidor.ng/en/contact/",
+    officialUrl: "https://promasidor.com/en/careers/",
     officialUrlLabel: "Open Promasidor Nigeria",
     verifiedAt: "2026-10-05",
     feeNote: "Verify recruitment channels through Promasidor Nigeria's official website.",
     sourceNotes: ["Promasidor Nigeria maintains official company contact and recruitment-related information on its Nigerian website."],
-    sources: [{ label: "Promasidor Nigeria", url: "https://www.promasidor.ng/en/contact/", lastChecked: "2026-10-05" }]
+    sources: [{ label: "Promasidor Nigeria", url: "https://promasidor.com/en/careers/", lastChecked: "2026-10-05" }]
   },
   {
     slug: "eha-medical-laboratory-scientist-abuja-2026",

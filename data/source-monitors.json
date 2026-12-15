@@ -27,7 +27,7 @@
   },
   {
     "name": "JAMB profile-code instructions",
-    "url": "https://www.jamb.gov.ng/FAQ",
+    "url": "https://www.jamb.gov.ng/",
     "expectedAll": [
       "55019",
       "66019"
